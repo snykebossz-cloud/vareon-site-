@@ -1,0 +1,196 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@300&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}*{box-sizing:border-box;min-width:0}a{color:#fff;text-decoration:none}a:hover{color:#fff}
+@keyframes q{from{opacity:0;transform:translateY(28px);filter:blur(6px)}}.q{animation:q .7s cubic-bezier(.2,.7,.1,1) both}
+.top a,.top span{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;font:700 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;border:1px solid #fff;background:#fff;color:#000;cursor:pointer;transition:transform .3s,opacity .3s}.bt:hover{transform:translateY(-2px);color:#000}.bt[disabled]{opacity:.35;cursor:not-allowed;transform:none}.gh{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}.gh:hover{color:#fff}
+.in{width:100%;background:transparent;border:0;border-bottom:1px solid #AC6AF0;color:#fff;font:300 clamp(22px,2.6vw,34px) Inter,sans-serif;padding:14px 4px;outline:none}.in::placeholder{color:rgba(255,255,255,.3)}.in:focus{background:rgba(101,59,145,.06)}
+.op{display:flex;align-items:center;gap:16px;width:100%;min-height:58px;padding:0 20px;background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;font:500 16px Inter,sans-serif;text-align:left;cursor:pointer;transition:all .25s}.op:hover{border-color:#AC6AF0}.op.on{background:#fff;color:#000;border-color:#fff}.op b{font:500 11px 'JetBrains Mono',monospace;opacity:.6}
+.bt:focus-visible,.op:focus-visible{outline:2px solid #AC6AF0;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<title>Vareon · Toda era nasce de uma variação</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Transformando empresas e experts em marcas desejadas, com conteúdo que gera atenção e um sistema que transforma atenção em demanda."><link rel="icon" href="assets/favicon.svg"><style>html,body{margin:0}</style></head><body>
+<div id="root"></div>
+<template id="tpl">
+<div style="min-height: 900px; background: radial-gradient(900px 500px at 80% 100%, rgba(101,59,145,.22), transparent 70%), #000; color: #fff; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding: 14px max(3vw,14px) 28px">
+
+<div class="top" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.02)">
+<div style="display: flex; gap: 14px; align-items: center"><a href="index.html">Voltar</a><span style="opacity: .3">/</span><a href="https://wa.me/5582999610019" style="color: #E4E2EA">WhatsApp</a></div>
+<span style="opacity: .55">Solicitação de proposta</span>
+<span style="color: #E4E2EA">Vareon</span>
+</div>
+<div style="height: 2px; background: rgba(255,255,255,.06)"><div style="height: 2px; width: {{ pct }}%; background: #AC6AF0; box-shadow: 0 0 12px #AC6AF0; transition: width .5s"></div></div>
+
+<sc-if value="{{ isIntro }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 50px 0">
+<div class="q" style="width: min(1040px, 100%); display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding: clamp(20px, 3vw, 34px); background: #0b0a0e; border: 1px solid rgba(255,255,255,.06)">
+<div style="flex: 1 1 260px; max-width: 340px; aspect-ratio: 4 / 5; position: relative; background: radial-gradient(70% 60% at 50% 40%, #2a2233, #0b0a0e 75%); overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 200 250" preserveAspectRatio="xMidYMax meet" style="position: absolute; inset: 10% 0 0; width: 100%; height: 90%" fill="rgba(0,0,0,.55)"><circle cx="100" cy="88" r="40"></circle><path d="M18 250c4-62 40-96 82-96s78 34 82 96z"></path></svg>
+<p style="position: absolute; left: 0; right: 0; top: 18%; margin: 0; text-align: center; font: 500 10px 'JetBrains Mono', monospace; letter-spacing: .1em; color: rgba(255,255,255,.4)">FOTO DO FOUNDER</p>
+</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
+<h1 style="margin: 0; font: 800 clamp(40px, 5vw, 68px)/.95 Inter, sans-serif; letter-spacing: -.04em; text-transform: uppercase">Aviso<br>importante</h1>
+<p style="margin: 0; max-width: 440px; color: rgba(255,255,255,.7)">Este formulário é para empresas e experts que querem instalar um sistema de conteúdo e crescimento de verdade. São 11 perguntas rápidas, e cada resposta ajuda a gente a chegar na conversa já sabendo o que a sua marca precisa.</p>
+<button class="bt" onClick="{{ start }}">Iniciar formulário →</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isQ }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 1040px; width: 100%; margin: 0 auto; padding: 60px 0 30px">
+<div class="q" style="display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #E4E2EA; text-transform: uppercase">{{ q.lab }}</p>
+<p style="margin: 0; padding-left: 12px; border-left: 2px solid #AC6AF0; max-width: 520px; font: 400 11px/1.6 'JetBrains Mono', monospace; letter-spacing: .06em; color: rgba(255,255,255,.55); text-transform: uppercase">{{ q.note }}</p>
+<h2 style="margin: 6px 0 8px; font: 800 clamp(34px, 4.6vw, 64px)/1 Inter, sans-serif; letter-spacing: -.035em; text-transform: uppercase; text-wrap: balance">{{ q.t }}</h2>
+<sc-if value="{{ q.isText }}" hint-placeholder-val="{{ true }}">
+<input class="in" aria-label="{{ q.t }}" placeholder="{{ q.ph }}" value="{{ val }}" onChange="{{ setVal }}" onKeyDown="{{ enter }}" inputmode="{{ q.mode }}">
+</sc-if>
+<sc-if value="{{ q.isChoice }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 6px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button class="op {{ o.cls }}" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}"><b>{{ o.k }}</b>{{ o.t }}</button></sc-for>
+</div>
+</sc-if>
+<p style="margin: 0; min-height: 20px; font-size: 13px; color: #e89aa0">{{ err }}</p>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 40px">
+<button class="bt gh" onClick="{{ back }}">← Voltar</button>
+<button class="bt" onClick="{{ next }}">{{ nextLabel }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px 0">
+<div class="q" style="max-width: 760px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
+<p style="margin: 0; font: 300 64px/1 Unbounded, sans-serif; color: #E4E2EA">V</p>
+<h2 style="margin: 0; font: 800 clamp(36px, 5vw, 64px)/1 Inter, sans-serif; letter-spacing: -.035em; text-transform: uppercase">Pronto, {{ first }}.</h2>
+<p style="margin: 0; font-size: 18px; color: rgba(255,255,255,.75)">{{ doneMsg }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="bt" href="{{ wa }}">Chamar no WhatsApp agora</a><a class="bt gh" href="index.html">Voltar ao site</a></div>
+<sc-if value="{{ preview }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; font: 400 11px/1.6 'JetBrains Mono', monospace; color: rgba(255,255,255,.4)">PRÉ-VISUALIZAÇÃO: ESTAS RESPOSTAS NÃO FORAM ENVIADAS. O ENVIO PARA O VAREON OS ENTRA QUANDO O SITE FOR PARA O AR NO DOMÍNIO.</p></sc-if>
+</div>
+</div>
+</sc-if>
+
+</div>
+</template>
+<script>(function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?module.exports=factory():typeof define==="function"&&define.amd?define(factory):(global=global||self,global.morphdom=factory())})(this,function(){"use strict";var DOCUMENT_FRAGMENT_NODE=11;function morphAttrs(fromNode,toNode){var toNodeAttrs=toNode.attributes;var attr;var attrName;var attrNamespaceURI;var attrValue;var fromValue;if(toNode.nodeType===DOCUMENT_FRAGMENT_NODE||fromNode.nodeType===DOCUMENT_FRAGMENT_NODE){return}for(var i=toNodeAttrs.length-1;i>=0;i--){attr=toNodeAttrs[i];attrName=attr.name;attrNamespaceURI=attr.namespaceURI;attrValue=attr.value;if(attrNamespaceURI){attrName=attr.localName||attrName;fromValue=fromNode.getAttributeNS(attrNamespaceURI,attrName);if(fromValue!==attrValue){if(attr.prefix==="xmlns"){attrName=attr.name}fromNode.setAttributeNS(attrNamespaceURI,attrName,attrValue)}}else{fromValue=fromNode.getAttribute(attrName);if(fromValue!==attrValue){fromNode.setAttribute(attrName,attrValue)}}}var fromNodeAttrs=fromNode.attributes;for(var d=fromNodeAttrs.length-1;d>=0;d--){attr=fromNodeAttrs[d];attrName=attr.name;attrNamespaceURI=attr.namespaceURI;if(attrNamespaceURI){attrName=attr.localName||attrName;if(!toNode.hasAttributeNS(attrNamespaceURI,attrName)){fromNode.removeAttributeNS(attrNamespaceURI,attrName)}}else{if(!toNode.hasAttribute(attrName)){fromNode.removeAttribute(attrName)}}}}var range;var NS_XHTML="http://www.w3.org/1999/xhtml";var doc=typeof document==="undefined"?undefined:document;var HAS_TEMPLATE_SUPPORT=!!doc&&"content"in doc.createElement("template");var HAS_RANGE_SUPPORT=!!doc&&doc.createRange&&"createContextualFragment"in doc.createRange();function createFragmentFromTemplate(str){var template=doc.createElement("template");template.innerHTML=str;return template.content.childNodes[0]}function createFragmentFromRange(str){if(!range){range=doc.createRange();range.selectNode(doc.body)}var fragment=range.createContextualFragment(str);return fragment.childNodes[0]}function createFragmentFromWrap(str){var fragment=doc.createElement("body");fragment.innerHTML=str;return fragment.childNodes[0]}function toElement(str){str=str.trim();if(HAS_TEMPLATE_SUPPORT){return createFragmentFromTemplate(str)}else if(HAS_RANGE_SUPPORT){return createFragmentFromRange(str)}return createFragmentFromWrap(str)}function compareNodeNames(fromEl,toEl){var fromNodeName=fromEl.nodeName;var toNodeName=toEl.nodeName;var fromCodeStart,toCodeStart;if(fromNodeName===toNodeName){return true}fromCodeStart=fromNodeName.charCodeAt(0);toCodeStart=toNodeName.charCodeAt(0);if(fromCodeStart<=90&&toCodeStart>=97){return fromNodeName===toNodeName.toUpperCase()}else if(toCodeStart<=90&&fromCodeStart>=97){return toNodeName===fromNodeName.toUpperCase()}else{return false}}function createElementNS(name,namespaceURI){return!namespaceURI||namespaceURI===NS_XHTML?doc.createElement(name):doc.createElementNS(namespaceURI,name)}function moveChildren(fromEl,toEl){var curChild=fromEl.firstChild;while(curChild){var nextChild=curChild.nextSibling;toEl.appendChild(curChild);curChild=nextChild}return toEl}function syncBooleanAttrProp(fromEl,toEl,name){if(fromEl[name]!==toEl[name]){fromEl[name]=toEl[name];if(fromEl[name]){fromEl.setAttribute(name,"")}else{fromEl.removeAttribute(name)}}}var specialElHandlers={OPTION:function(fromEl,toEl){var parentNode=fromEl.parentNode;if(parentNode){var parentName=parentNode.nodeName.toUpperCase();if(parentName==="OPTGROUP"){parentNode=parentNode.parentNode;parentName=parentNode&&parentNode.nodeName.toUpperCase()}if(parentName==="SELECT"&&!parentNode.hasAttribute("multiple")){if(fromEl.hasAttribute("selected")&&!toEl.selected){fromEl.setAttribute("selected","selected");fromEl.removeAttribute("selected")}parentNode.selectedIndex=-1}}syncBooleanAttrProp(fromEl,toEl,"selected")},INPUT:function(fromEl,toEl){syncBooleanAttrProp(fromEl,toEl,"checked");syncBooleanAttrProp(fromEl,toEl,"disabled");if(fromEl.value!==toEl.value){fromEl.value=toEl.value}if(!toEl.hasAttribute("value")){fromEl.removeAttribute("value")}},TEXTAREA:function(fromEl,toEl){var newValue=toEl.value;if(fromEl.value!==newValue){fromEl.value=newValue}var firstChild=fromEl.firstChild;if(firstChild){var oldValue=firstChild.nodeValue;if(oldValue==newValue||!newValue&&oldValue==fromEl.placeholder){return}firstChild.nodeValue=newValue}},SELECT:function(fromEl,toEl){if(!toEl.hasAttribute("multiple")){var selectedIndex=-1;var i=0;var curChild=fromEl.firstChild;var optgroup;var nodeName;while(curChild){nodeName=curChild.nodeName&&curChild.nodeName.toUpperCase();if(nodeName==="OPTGROUP"){optgroup=curChild;curChild=optgroup.firstChild}else{if(nodeName==="OPTION"){if(curChild.hasAttribute("selected")){selectedIndex=i;break}i++}curChild=curChild.nextSibling;if(!curChild&&optgroup){curChild=optgroup.nextSibling;optgroup=null}}}fromEl.selectedIndex=selectedIndex}}};var ELEMENT_NODE=1;var DOCUMENT_FRAGMENT_NODE$1=11;var TEXT_NODE=3;var COMMENT_NODE=8;function noop(){}function defaultGetNodeKey(node){if(node){return node.getAttribute&&node.getAttribute("id")||node.id}}function morphdomFactory(morphAttrs){return function morphdom(fromNode,toNode,options){if(!options){options={}}if(typeof toNode==="string"){if(fromNode.nodeName==="#document"||fromNode.nodeName==="HTML"||fromNode.nodeName==="BODY"){var toNodeHtml=toNode;toNode=doc.createElement("html");toNode.innerHTML=toNodeHtml}else{toNode=toElement(toNode)}}else if(toNode.nodeType===DOCUMENT_FRAGMENT_NODE$1){toNode=toNode.firstElementChild}var getNodeKey=options.getNodeKey||defaultGetNodeKey;var onBeforeNodeAdded=options.onBeforeNodeAdded||noop;var onNodeAdded=options.onNodeAdded||noop;var onBeforeElUpdated=options.onBeforeElUpdated||noop;var onElUpdated=options.onElUpdated||noop;var onBeforeNodeDiscarded=options.onBeforeNodeDiscarded||noop;var onNodeDiscarded=options.onNodeDiscarded||noop;var onBeforeElChildrenUpdated=options.onBeforeElChildrenUpdated||noop;var skipFromChildren=options.skipFromChildren||noop;var addChild=options.addChild||function(parent,child){return parent.appendChild(child)};var childrenOnly=options.childrenOnly===true;var fromNodesLookup=Object.create(null);var keyedRemovalList=[];function addKeyedRemoval(key){keyedRemovalList.push(key)}function walkDiscardedChildNodes(node,skipKeyedNodes){if(node.nodeType===ELEMENT_NODE){var curChild=node.firstChild;while(curChild){var key=undefined;if(skipKeyedNodes&&(key=getNodeKey(curChild))){addKeyedRemoval(key)}else{onNodeDiscarded(curChild);if(curChild.firstChild){walkDiscardedChildNodes(curChild,skipKeyedNodes)}}curChild=curChild.nextSibling}}}function removeNode(node,parentNode,skipKeyedNodes){if(onBeforeNodeDiscarded(node)===false){return}if(parentNode){parentNode.removeChild(node)}onNodeDiscarded(node);walkDiscardedChildNodes(node,skipKeyedNodes)}function indexTree(node){if(node.nodeType===ELEMENT_NODE||node.nodeType===DOCUMENT_FRAGMENT_NODE$1){var curChild=node.firstChild;while(curChild){var key=getNodeKey(curChild);if(key){fromNodesLookup[key]=curChild}indexTree(curChild);curChild=curChild.nextSibling}}}indexTree(fromNode);function handleNodeAdded(el){onNodeAdded(el);var curChild=el.firstChild;while(curChild){var nextSibling=curChild.nextSibling;var key=getNodeKey(curChild);if(key){var unmatchedFromEl=fromNodesLookup[key];if(unmatchedFromEl&&compareNodeNames(curChild,unmatchedFromEl)){curChild.parentNode.replaceChild(unmatchedFromEl,curChild);morphEl(unmatchedFromEl,curChild)}else{handleNodeAdded(curChild)}}else{handleNodeAdded(curChild)}curChild=nextSibling}}function cleanupFromEl(fromEl,curFromNodeChild,curFromNodeKey){while(curFromNodeChild){var fromNextSibling=curFromNodeChild.nextSibling;if(curFromNodeKey=getNodeKey(curFromNodeChild)){addKeyedRemoval(curFromNodeKey)}else{removeNode(curFromNodeChild,fromEl,true)}curFromNodeChild=fromNextSibling}}function morphEl(fromEl,toEl,childrenOnly){var toElKey=getNodeKey(toEl);if(toElKey){delete fromNodesLookup[toElKey]}if(!childrenOnly){var beforeUpdateResult=onBeforeElUpdated(fromEl,toEl);if(beforeUpdateResult===false){return}else if(beforeUpdateResult instanceof HTMLElement){fromEl=beforeUpdateResult;indexTree(fromEl)}morphAttrs(fromEl,toEl);onElUpdated(fromEl);if(onBeforeElChildrenUpdated(fromEl,toEl)===false){return}}if(fromEl.nodeName!=="TEXTAREA"){morphChildren(fromEl,toEl)}else{specialElHandlers.TEXTAREA(fromEl,toEl)}}function morphChildren(fromEl,toEl){var skipFrom=skipFromChildren(fromEl,toEl);var curToNodeChild=toEl.firstChild;var curFromNodeChild=fromEl.firstChild;var curToNodeKey;var curFromNodeKey;var fromNextSibling;var toNextSibling;var matchingFromEl;outer:while(curToNodeChild){toNextSibling=curToNodeChild.nextSibling;curToNodeKey=getNodeKey(curToNodeChild);while(!skipFrom&&curFromNodeChild){fromNextSibling=curFromNodeChild.nextSibling;if(curToNodeChild.isSameNode&&curToNodeChild.isSameNode(curFromNodeChild)){curToNodeChild=toNextSibling;curFromNodeChild=fromNextSibling;continue outer}curFromNodeKey=getNodeKey(curFromNodeChild);var curFromNodeType=curFromNodeChild.nodeType;var isCompatible=undefined;if(curFromNodeType===curToNodeChild.nodeType){if(curFromNodeType===ELEMENT_NODE){if(curToNodeKey){if(curToNodeKey!==curFromNodeKey){if(matchingFromEl=fromNodesLookup[curToNodeKey]){if(fromNextSibling===matchingFromEl){isCompatible=false}else{fromEl.insertBefore(matchingFromEl,curFromNodeChild);if(curFromNodeKey){addKeyedRemoval(curFromNodeKey)}else{removeNode(curFromNodeChild,fromEl,true)}curFromNodeChild=matchingFromEl;curFromNodeKey=getNodeKey(curFromNodeChild)}}else{isCompatible=false}}}else if(curFromNodeKey){isCompatible=false}isCompatible=isCompatible!==false&&compareNodeNames(curFromNodeChild,curToNodeChild);if(isCompatible){morphEl(curFromNodeChild,curToNodeChild)}}else if(curFromNodeType===TEXT_NODE||curFromNodeType==COMMENT_NODE){isCompatible=true;if(curFromNodeChild.nodeValue!==curToNodeChild.nodeValue){curFromNodeChild.nodeValue=curToNodeChild.nodeValue}}}if(isCompatible){curToNodeChild=toNextSibling;curFromNodeChild=fromNextSibling;continue outer}if(curFromNodeKey){addKeyedRemoval(curFromNodeKey)}else{removeNode(curFromNodeChild,fromEl,true)}curFromNodeChild=fromNextSibling}if(curToNodeKey&&(matchingFromEl=fromNodesLookup[curToNodeKey])&&compareNodeNames(matchingFromEl,curToNodeChild)){if(!skipFrom){addChild(fromEl,matchingFromEl)}morphEl(matchingFromEl,curToNodeChild)}else{var onBeforeNodeAddedResult=onBeforeNodeAdded(curToNodeChild);if(onBeforeNodeAddedResult!==false){if(onBeforeNodeAddedResult){curToNodeChild=onBeforeNodeAddedResult}if(curToNodeChild.actualize){curToNodeChild=curToNodeChild.actualize(fromEl.ownerDocument||doc)}addChild(fromEl,curToNodeChild);handleNodeAdded(curToNodeChild)}}curToNodeChild=toNextSibling;curFromNodeChild=fromNextSibling}cleanupFromEl(fromEl,curFromNodeChild,curFromNodeKey);var specialElHandler=specialElHandlers[fromEl.nodeName];if(specialElHandler){specialElHandler(fromEl,toEl)}}var morphedNode=fromNode;var morphedNodeType=morphedNode.nodeType;var toNodeType=toNode.nodeType;if(!childrenOnly){if(morphedNodeType===ELEMENT_NODE){if(toNodeType===ELEMENT_NODE){if(!compareNodeNames(fromNode,toNode)){onNodeDiscarded(fromNode);morphedNode=moveChildren(fromNode,createElementNS(toNode.nodeName,toNode.namespaceURI))}}else{morphedNode=toNode}}else if(morphedNodeType===TEXT_NODE||morphedNodeType===COMMENT_NODE){if(toNodeType===morphedNodeType){if(morphedNode.nodeValue!==toNode.nodeValue){morphedNode.nodeValue=toNode.nodeValue}return morphedNode}else{morphedNode=toNode}}}if(morphedNode===toNode){onNodeDiscarded(fromNode)}else{if(toNode.isSameNode&&toNode.isSameNode(morphedNode)){return}morphEl(morphedNode,toNode,childrenOnly);if(keyedRemovalList){for(var i=0,len=keyedRemovalList.length;i<len;i++){var elToRemove=fromNodesLookup[keyedRemovalList[i]];if(elToRemove){removeNode(elToRemove,elToRemove.parentNode,false)}}}}if(!childrenOnly&&morphedNode!==fromNode&&fromNode.parentNode){if(morphedNode.actualize){morphedNode=morphedNode.actualize(fromNode.ownerDocument||doc)}fromNode.parentNode.replaceChild(morphedNode,fromNode)}return morphedNode}}var morphdom=morphdomFactory(morphAttrs);return morphdom});</script>
+<script>
+class DCLogic{constructor(p){this.props=p||{};this.state={}}}
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: -1, a: {}, err: '', done: false, preview: false, sending: false }; }
+  steps() {
+    return [
+      { id: 'nome', lab: '01 / Identificação', note: 'Este formulário é para marcas que querem virar referência no próprio mercado', t: 'Como posso te chamar?', ph: 'Seu nome completo', type: 'text' },
+      { id: 'instagram', lab: '02 / Redes sociais', note: 'A gente analisa seu perfil antes da conversa', t: 'Seu @ no Instagram', ph: '@suamarca', type: 'text' },
+      { id: 'whatsapp', lab: '03 / Contato', note: 'É por aqui que a gente marca a nossa conversa', t: 'Seu WhatsApp', ph: '(82) 9 0000-0000', type: 'text', mode: 'tel' },
+      { id: 'nicho', lab: '04 / Segmento', note: 'Descreva em uma frase o seu negócio', t: 'Qual o seu nicho e o que você vende?', ph: 'Ex.: clínica de estética, consultoria, restaurante', type: 'text' },
+      { id: 'perfil', lab: '05 / Perfil', note: 'Cada perfil pede uma estratégia diferente', t: 'Você é…', type: 'choice', o: ['Expert ou marca pessoal', 'Empresa de serviços', 'Loja ou comércio local'] },
+      { id: 'tempo', lab: '06 / Maturidade', note: 'Tempo de operação do negócio', t: 'Há quanto tempo está no mercado?', type: 'choice', o: ['Menos de 1 ano', 'De 1 a 3 anos', 'Mais de 3 anos'] },
+      { id: 'momento', lab: '07 / Momento', note: 'Seja sincero, ninguém está julgando', t: 'Como está o seu conteúdo hoje?', type: 'choice', o: ['Quase não posto', 'Posto, mas sem estratégia', 'Posto com frequência, mas não vende', 'Já tenho resultado e quero escalar'] },
+      { id: 'objetivo', lab: '08 / Objetivo', note: 'O que você quer que o conteúdo faça pela sua marca', t: 'Qual o seu principal objetivo?', type: 'choice', o: ['Vender mais', 'Virar autoridade no meu mercado', 'Crescer a base de seguidores', 'Entrar em novos canais (YouTube, TikTok)'] },
+      { id: 'faturamento', lab: '09 / Porte da empresa', note: 'Faturamento médio por mês', t: 'Quanto a sua empresa fatura?', type: 'choice', o: ['Até R$ 20 mil', 'De R$ 20 mil a R$ 50 mil', 'De R$ 50 mil a R$ 100 mil', 'De R$ 100 mil a R$ 300 mil', 'Acima de R$ 300 mil'] },
+      { id: 'investimento', lab: '10 / Investimento', note: 'Quanto você pretende investir por mês em conteúdo e marketing', t: 'Qual o seu investimento mensal?', type: 'choice', o: ['Até R$ 1 mil', 'De R$ 1 mil a R$ 3 mil', 'De R$ 3 mil a R$ 5 mil', 'Acima de R$ 5 mil'] },
+      { id: 'urgencia', lab: '11 / Prazo', note: 'Última pergunta', t: 'Quando você quer começar?', type: 'choice', o: ['Agora', 'Nos próximos 30 dias', 'Ainda estou pesquisando'] }
+    ];
+  }
+  score(a) {
+    const inv = ['Até R$ 1 mil', 'De R$ 1 mil a R$ 3 mil', 'De R$ 3 mil a R$ 5 mil', 'Acima de R$ 5 mil'].indexOf(a.investimento);
+    const fat = ['Até R$ 20 mil', 'De R$ 20 mil a R$ 50 mil', 'De R$ 50 mil a R$ 100 mil', 'De R$ 100 mil a R$ 300 mil', 'Acima de R$ 300 mil'].indexOf(a.faturamento);
+    const urg = ['Agora', 'Nos próximos 30 dias', 'Ainda estou pesquisando'].indexOf(a.urgencia);
+    const pts = inv * 2 + fat + (urg === 0 ? 2 : urg === 1 ? 1 : 0);
+    const plano = inv <= 0 ? 'Start' : inv === 1 ? 'Growth' : inv === 2 ? 'Scale' : 'Expansion';
+    return { pontos: pts, qualificacao: pts >= 7 ? 'Quente' : pts >= 4 ? 'Morno' : 'Frio', plano_sugerido: plano };
+  }
+  check(s, v) {
+    if (!v || !String(v).trim()) return s.type === 'choice' ? 'Escolhe uma opção para seguir.' : 'Preenche esse campo para seguir.';
+    if (s.id === 'whatsapp' && String(v).replace(/\D/g, '').length < 10) return 'Coloca o WhatsApp com DDD.';
+    if (s.id === 'nome' && String(v).trim().length < 2) return 'Escreve seu nome para seguir.';
+    return '';
+  }
+  async finish() {
+    const ENDPOINT = '';
+    const a = this.state.a;
+    const lead = Object.assign({}, a, this.score(a), { instagram: String(a.instagram || '').replace(/^@+/, ''), origem: 'site', criado_em: new Date().toISOString() });
+    if (!ENDPOINT) { this.setState({ done: true, preview: true }); return; }
+    this.setState({ sending: true, err: '' });
+    try {
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) });
+      if (!r.ok) throw new Error(String(r.status));
+      this.setState({ done: true, sending: false });
+    } catch (e) {
+      this.setState({ sending: false, err: 'Não deu para enviar agora. Tenta de novo ou chama a gente no WhatsApp.' });
+    }
+  }
+  renderVals() {
+    const S = this.steps(), i = this.state.i, a = this.state.a, done = this.state.done;
+    const s = i >= 0 && i < S.length ? S[i] : S[0];
+    const val = a[s.id] || '';
+    const go = () => {
+      const e = this.check(s, a[s.id]);
+      if (e) return this.setState({ err: e });
+      if (i === S.length - 1) return this.finish();
+      this.setState({ i: i + 1, err: '' });
+    };
+    const nome = String(a.nome || '').trim();
+    const msg = 'Oi, Vareon! Sou ' + (nome || '[nome]') + (a.instagram ? ' (@' + String(a.instagram).replace(/^@+/, '') + ')' : '') + ' e acabei de preencher a aplicação no site.';
+    return {
+      pct: done ? 100 : i < 0 ? 0 : Math.round((i / S.length) * 100),
+      isIntro: i < 0 && !done,
+      isQ: i >= 0 && !done,
+      isDone: done,
+      preview: this.state.preview,
+      start: () => this.setState({ i: 0 }),
+      q: { lab: s.lab, note: s.note, t: s.t, ph: s.ph || '', mode: s.mode || 'text', isText: s.type === 'text', isChoice: s.type === 'choice' },
+      val,
+      setVal: (e) => this.setState({ a: Object.assign({}, a, { [s.id]: e.target.value }), err: '' }),
+      enter: (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } },
+      opts: (s.o || []).map((t, k) => ({ t, k: String.fromCharCode(65 + k), on: val === t ? 'true' : 'false', cls: val === t ? 'on' : '', pick: () => this.setState({ a: Object.assign({}, a, { [s.id]: t }), err: '' }) })),
+      err: this.state.err,
+      back: () => this.setState({ i: i - 1, err: '' }),
+      next: go,
+      nextLabel: this.state.sending ? 'Enviando…' : i === S.length - 1 ? 'Enviar aplicação →' : 'Avançar →',
+      first: nome.split(' ')[0] || 'tudo certo',
+      doneMsg: 'Sua aplicação chegou no time da Vareon. A gente analisa o seu perfil e te chama no WhatsApp para marcar a conversa.',
+      wa: 'https://wa.me/5582999610019?text=' + encodeURIComponent(msg)
+    };
+  }
+}
+
+const EV={onclick:'click',onmousemove:'mousemove',onmouseleave:'mouseleave',onchange:'input',onkeydown:'keydown'};
+function look(path,sc){path=path.trim();if(path==='true')return true;if(path==='false')return false;let v=sc;for(const k of path.split('.')){if(v==null)return undefined;v=v[k]}return v}
+function interp(str,sc){return str.replace(/\{\{\s*([^}]+?)\s*\}\}/g,(_,p)=>{const v=look(p,sc);return v==null?'':String(v)})}
+function render(node,sc,parent){
+ if(node.nodeType===3){parent.appendChild(document.createTextNode(interp(node.nodeValue,sc)));return}
+ if(node.nodeType!==1)return;
+ const tag=node.tagName.toLowerCase();
+ if(tag==='sc-for'){const list=look(node.getAttribute('list').replace(/[{}]/g,''),sc)||[];const as=node.getAttribute('as');list.forEach((it,ix)=>{const s2=Object.assign({},sc,{[as]:it,$index:ix});node.childNodes.forEach(c=>render(c,s2,parent))});return}
+ if(tag==='sc-if'){if(look(node.getAttribute('value').replace(/[{}]/g,''),sc))node.childNodes.forEach(c=>render(c,sc,parent));return}
+ const el=node.namespaceURI==='http://www.w3.org/1999/xhtml'?document.createElement(node.localName):document.createElementNS(node.namespaceURI,node.localName);
+ for(const a of node.attributes){const m=a.value.match(/^\{\{\s*([^}]+?)\s*\}\}$/);const ln=a.name.toLowerCase();
+  if(EV[ln]&&m){const fn=look(m[1],sc);if(typeof fn==='function')el.addEventListener(EV[ln],fn);continue}
+  if(ln.startsWith('hint-'))continue;
+  if(a.name==='value'&&m){el.value=look(m[1],sc)??'';continue}
+  el.setAttribute(a.name,interp(a.value,sc))}
+ const kids=node.tagName==='TEMPLATE'?node.content.childNodes:node.childNodes;
+ kids.forEach(c=>render(c,sc,el));parent.appendChild(el)}
+const T=document.getElementById('tpl').content;
+const inst=new Component({});
+inst.setState=function(o){Object.assign(this.state,typeof o==='function'?o(this.state):o);draw()};
+const root=document.getElementById('root');
+function draw(){const f=document.createElement('div');const v=inst.renderVals();T.childNodes.forEach(c=>render(c,v,f));
+ if(!window.__mounted){root.replaceChildren(...f.childNodes);return}
+ const tmp=document.createElement('div');tmp.id='root';tmp.append(...f.childNodes);
+ morphdom(root,tmp,{onBeforeElUpdated(from,to){
+   if(from.classList.contains('in'))to.classList.add('in');
+   for(const c of ['on'])if(from.classList.contains(c)&&from.classList.contains('w'))to.classList.add(c);
+   const st=from.style;for(let i=0;i<st.length;i++){const k=st[i];if(k.startsWith('--'))to.style.setProperty(k,st.getPropertyValue(k))}
+   if(from.hasAttribute('data-count'))to.textContent=from.textContent;
+   if(from.hasAttribute('data-fb'))to.style.width=from.style.width;
+   if(from.tagName==='INPUT')return true;
+   return true}})}
+draw();window.__mounted=true;inst.componentDidMount&&inst.componentDidMount();window.inst=inst;
+</script></body></html>
