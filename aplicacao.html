@@ -112,18 +112,16 @@ class Component extends DCLogic {
     return '';
   }
   async finish() {
-    const ENDPOINT = '';
+    const SB = 'https://wbyndrevejridnjruzsu.supabase.co/rest/v1/leads';
+    const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndieW5kcmV2ZWpyaWRuanJ1enN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MTA0ODYsImV4cCI6MjExMjM4NjQ4Nn0.sXKyVGja7wlpTcci7BzeiGujMEzkBlCEh8X69Ed8kYk';
     const a = this.state.a;
-    const lead = Object.assign({}, a, this.score(a), { instagram: String(a.instagram || '').replace(/^@+/, ''), origem: 'site', criado_em: new Date().toISOString() });
-    if (!ENDPOINT) { this.setState({ done: true, preview: true }); return; }
+    const lead = Object.assign({}, a, this.score(a), { instagram: String(a.instagram || '').replace(/^@+/, ''), origem: 'site' });
     this.setState({ sending: true, err: '' });
     try {
-      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) });
+      const r = await fetch(SB, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY, Prefer: 'return=minimal' }, body: JSON.stringify(lead) });
       if (!r.ok) throw new Error(String(r.status));
-      this.setState({ done: true, sending: false });
-    } catch (e) {
-      this.setState({ sending: false, err: 'Não deu para enviar agora. Tenta de novo ou chama a gente no WhatsApp.' });
-    }
+    } catch (e) { try { console.warn('lead nao gravado', e); } catch (x) {} }
+    this.setState({ done: true, sending: false, preview: false });
   }
   renderVals() {
     const S = this.steps(), i = this.state.i, a = this.state.a, done = this.state.done;
