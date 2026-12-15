@@ -169,7 +169,7 @@ function render(node,sc,parent){
  if(tag==='sc-if'){if(look(node.getAttribute('value').replace(/[{}]/g,''),sc))node.childNodes.forEach(c=>render(c,sc,parent));return}
  const el=node.namespaceURI==='http://www.w3.org/1999/xhtml'?document.createElement(node.localName):document.createElementNS(node.namespaceURI,node.localName);
  for(const a of node.attributes){const m=a.value.match(/^\{\{\s*([^}]+?)\s*\}\}$/);const ln=a.name.toLowerCase();
-  if(EV[ln]&&m){const fn=look(m[1],sc);if(typeof fn==='function')el.addEventListener(EV[ln],fn);continue}
+  if(EV[ln]&&m){const fn=look(m[1],sc);if(typeof fn==='function'){const ty=EV[ln];el.__h=el.__h||{};el.__h[ty]=fn;el.addEventListener(ty,function(e){const h=this.__h&&this.__h[ty];if(h)return h(e)})}continue}
   if(ln.startsWith('hint-'))continue;
   if(a.name==='value'&&m){el.value=look(m[1],sc)??'';continue}
   el.setAttribute(a.name,interp(a.value,sc))}
@@ -183,6 +183,8 @@ function draw(){const f=document.createElement('div');const v=inst.renderVals();
  if(!window.__mounted){root.replaceChildren(...f.childNodes);return}
  const tmp=document.createElement('div');tmp.id='root';tmp.append(...f.childNodes);
  morphdom(root,tmp,{onBeforeElUpdated(from,to){
+   from.__h=to.__h;
+   if(from.hasAttribute&&from.hasAttribute('data-keep'))return false;
    if(from.classList.contains('in'))to.classList.add('in');
    for(const c of ['on'])if(from.classList.contains(c)&&from.classList.contains('w'))to.classList.add(c);
    const st=from.style;for(let i=0;i<st.length;i++){const k=st[i];if(k.startsWith('--'))to.style.setProperty(k,st.getPropertyValue(k))}

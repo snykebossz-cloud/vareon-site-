@@ -113,7 +113,6 @@ html.entdone #ent{display:none!important}
 #ent .ew.l b i{transform:scaleY(0)!important;transition:transform .35s cubic-bezier(.7,0,.3,1)}
 #ent .skip{position:absolute;right:28px;bottom:28px;font:500 10px Inter,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.55);z-index:3}
 
-html.hidpi .v3l{left:0!important;top:0!important;width:100%!important;height:100%!important;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))!important}
 .man>div[aria-hidden]{pointer-events:none}
 .man>div:first-child{z-index:5}
 #ent .eb{position:absolute;inset:0;background:radial-gradient(55% 55% at 50% 47%,#311D47 0%,#1D122B 22%,#110B1A 42%,#0D0914 56%,#0B0811 68%),#0B0811;will-change:opacity}
@@ -140,7 +139,7 @@ html.hidpi .v3l{left:0!important;top:0!important;width:100%!important;height:100
 <div id="topo" class="stage" style="position: sticky; top: 0; height: var(--stageh, 100vh); min-height: 620px; overflow: hidden; background: radial-gradient(900px 620px at 50% 42%, rgba(101,59,145,.16), transparent 70%), #0B0811">
 <div style="position: absolute; inset: 0; transform: translateX(calc(var(--x, 0) * -105%))">
 <div class="grid9" style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); grid-template-rows: repeat(3, minmax(0,1fr)); gap: 2px; transform-origin: 50% 50%">
-<sc-for list="{{ faces }}" as="f" hint-placeholder-count="9"><div style="position: relative; overflow: hidden; background: {{ f.bg }}; display: flex; align-items: flex-end; justify-content: center; padding: 18px"><sc-if value="{{ f.me }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; perspective: 420px"><div style="position: absolute; width: 110%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(101,59,145,.42), rgba(101,59,145,.2) 22%, rgba(101,59,145,.07) 42%, rgba(101,59,145,.02) 56%, transparent 68%)"></div><div class="vcap" style="position: relative; width: calc(29% * var(--vcap, 1)); min-width: 56px; display: flex; flex-direction: column; align-items: center; margin-top: -10%; opacity: var(--vin, 0); transform: scale(calc(.55 + .45 * var(--vin, 0)))"><div style="position: relative; width: 100%; aspect-ratio: 138 / 110; transform-style: preserve-3d"><svg class="v3l" viewBox="0 0 138 110" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible"><defs><linearGradient id="vch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".55" stop-color="#F1F0F4"></stop><stop offset="1" stop-color="#D9D7E0"></stop></linearGradient></defs><g class="vlg"></g></svg></div><div style="width: 120%; aspect-ratio: 9 / 1; margin-top: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(172,106,240,.45), transparent); filter: blur(4px)"></div></div></div></sc-if><svg aria-hidden="true" viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" style="position: absolute; inset: 12% 15% 0; display: {{ f.sd }}" fill="rgba(0,0,0,.35)"><circle cx="100" cy="70" r="38"></circle><path d="M20 200c4-60 38-90 80-90s76 30 80 90z"></path></svg><span style="position: relative; align-self: flex-end; margin-right: auto; display: flex; flex-direction: column; gap: 3px; text-shadow: 0 2px 14px rgba(11,8,17,.6)"><b style="font: 400 clamp(13px, 1.25vw, 18px)/1.15 Urbanist, sans-serif; color: #fff; letter-spacing: .01em">{{ f.n }}</b><small style="font: 400 clamp(10px, .85vw, 12px)/1.3 Inter, sans-serif; color: rgba(255,255,255,.62)">{{ f.r }}</small></span></div></sc-for>
+<sc-for list="{{ faces }}" as="f" hint-placeholder-count="9"><div style="position: relative; overflow: hidden; background: {{ f.bg }}; display: flex; align-items: flex-end; justify-content: center; padding: 18px"><sc-if value="{{ f.me }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; perspective: 420px"><div style="position: absolute; width: 110%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(101,59,145,.42), rgba(101,59,145,.2) 22%, rgba(101,59,145,.07) 42%, rgba(101,59,145,.02) 56%, transparent 68%)"></div><div class="vcap" style="position: relative; width: calc(29% * var(--vcap, 1)); min-width: 56px; display: flex; flex-direction: column; align-items: center; margin-top: -10%; opacity: var(--vin, 0); transform: scale(calc(.55 + .45 * var(--vin, 0)))"><div style="position: relative; width: 100%; aspect-ratio: 138 / 110"><svg class="v3l" viewBox="0 0 138 110" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; overflow: visible; transform: scale(.33334); transform-origin: 50% 50%"><defs><linearGradient id="vch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".55" stop-color="#F1F0F4"></stop><stop offset="1" stop-color="#D9D7E0"></stop></linearGradient></defs><g class="vlg"></g></svg></div><div style="width: 120%; aspect-ratio: 9 / 1; margin-top: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(172,106,240,.45), transparent); filter: blur(4px)"></div></div></div></sc-if><svg aria-hidden="true" viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" style="position: absolute; inset: 12% 15% 0; display: {{ f.sd }}" fill="rgba(0,0,0,.35)"><circle cx="100" cy="70" r="38"></circle><path d="M20 200c4-60 38-90 80-90s76 30 80 90z"></path></svg><span style="position: relative; align-self: flex-end; margin-right: auto; display: flex; flex-direction: column; gap: 3px; text-shadow: 0 2px 14px rgba(11,8,17,.6)"><b style="font: 400 clamp(13px, 1.25vw, 18px)/1.15 Urbanist, sans-serif; color: #fff; letter-spacing: .01em">{{ f.n }}</b><small style="font: 400 clamp(10px, .85vw, 12px)/1.3 Inter, sans-serif; color: rgba(255,255,255,.62)">{{ f.r }}</small></span></div></sc-for>
 </div>
 </div>
 <div class="heroui" style="position: absolute; left: 0; right: 0; top: 66%; display: flex; flex-direction: column; align-items: center; gap: 30px; padding: 0 18px; text-align: center; opacity: var(--h, 1)">
@@ -324,7 +323,7 @@ html.hidpi .v3l{left:0!important;top:0!important;width:100%!important;height:100
 
 <footer style="background: #0B0811; padding: 70px max(5vw,18px) 110px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 30px">
-<div style="display: flex; align-items: center; gap: 22px"><span style="display: flex; align-items: center; gap: 14px; color: #fff"><svg class="vsym" viewBox="0 0 138 110" aria-hidden="true" style="height: 34px; width: auto; overflow: visible"><polyline points="3,4 47,106 91,4 135,106" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="miter" stroke-miterlimit="12"></polyline></svg><span style="font: 300 18px Urbanist, sans-serif; letter-spacing: .32em">VΛREON</span></span><span style="font-size: 11px; letter-spacing: .1em; color: rgba(255,255,255,.55)">© 2026 VAREON. TODOS OS DIREITOS RESERVADOS.</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px"><span style="display: flex; align-items: center; gap: 14px; color: #fff; flex: none"><svg class="vsym" viewBox="0 0 138 110" aria-hidden="true" style="height: 34px; width: auto; overflow: visible"><polyline points="3,4 47,106 91,4 135,106" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="miter" stroke-miterlimit="12"></polyline></svg><span style="font: 300 18px Urbanist, sans-serif; letter-spacing: .32em">VΛREON</span></span><span style="font-size: 11px; letter-spacing: .1em; color: rgba(255,255,255,.55)">© 2026 VAREON. TODOS OS DIREITOS RESERVADOS.</span></div>
 <div class="nav" style="display: flex; flex-wrap: wrap; gap: 26px"><a href="aplicacao.html">SOLICITAR PROPOSTA</a><a href="https://wa.me/5582999610019">WHATSAPP</a><span style="font-size: 12px; letter-spacing: .08em; color: rgba(255,255,255,.55)">MACEIÓ, ALAGOAS</span></div>
 </div>
 </footer>
@@ -379,7 +378,7 @@ class Component extends DCLogic {
       const he = this.hT0 ? nowT - this.hT0 : 0; let hv = 0;
       if (this.hT0 && !this.hDone) { hv = C((he - 5000) / 500) * (1 - C((he - 9500) / 600)); if (he > 10100) this.hDone = true; }
       this.sv(z, '--hint', hv.toFixed(3)); }
-    this.vDraw(Math.sin(t * .6) * 8 + this.vax, Math.sin(t * .9) * 24 + this.vay + (1 - vin) * 200);
+    this.vDraw(this.vax * 0.25, Math.sin(t * .9) * 24 + this.vay + (1 - vin) * 200);
     const sw = document.getElementById('vsw'); if (sw) sw.setAttribute('gradientTransform', 'translate(' + (((performance.now() % 3400) / 3400) * 220 - 40).toFixed(1) + ' 0) skewX(-20)');
   }
   aTick() {
@@ -417,8 +416,8 @@ class Component extends DCLogic {
   }
   nfBuild() {
     const st = document.getElementById('nfs'); if (!st) return;
-    const W = st.clientWidth, mob = W < 700, N = mob ? 12 : 17;
-    const w = mob ? 34 : 56, h = mob ? 150 : 230, t = mob ? 10 : 15, gap = (W * (mob ? 1.02 : .97)) / N;
+    const W = st.clientWidth, mob = W < 700, N = mob ? 10 : 17;
+    const w = mob ? 34 : 56, h = mob ? 150 : 230, t = mob ? 10 : 15, gap = (W * (mob ? .74 : .97)) / N, off = mob ? W * .1 : 0;
     const face = (cls, ww, hh, tr, bg) => '<i class="f" style="width:' + ww + 'px;height:' + hh + 'px;left:' + (-ww / 2) + 'px;top:' + (-hh / 2) + 'px;background:' + bg + ';transform:' + tr + '"></i>';
     let html = '';
     for (let i = 0; i < N; i++) {
@@ -426,7 +425,7 @@ class Component extends DCLogic {
       const F = acc ? 'color-mix(in oklab, #FFFFFF calc(var(--a,.8) * 100%), #7E6E9A)' : 'color-mix(in oklab, #653B91 calc(var(--a,.5) * 100%), #160D22)';
       const S = acc ? 'color-mix(in oklab, #AC6AF0 calc(var(--b,.6) * 100%), #2E1A48)' : 'color-mix(in oklab, #AC6AF0 calc(var(--b,.5) * 78%), #21132F)';
       const Tp = acc ? '#D8CCEA' : '#4E2D72';
-      html += '<div class="slab" data-i="' + i + '" style="left:' + (gap * (i + .6)) + 'px">' +
+      html += '<div class="slab" data-i="' + i + '" style="left:' + (off + gap * (i + .6)) + 'px">' +
         face('', w, h, 'translateZ(' + t / 2 + 'px)', F) +
         face('', w, h, 'rotateY(180deg) translateZ(' + t / 2 + 'px)', F) +
         face('', t, h, 'rotateY(90deg) translateZ(' + w / 2 + 'px)', S) +
@@ -680,8 +679,8 @@ class Component extends DCLogic {
   }
   fPaint() {
     const f = document.getElementById('founders'); if (!f) return;
-    this.sv(f, '--fx', this.fx.toFixed(4));
-    this.sv(f, '--fv', (Math.sin(this.fx * Math.PI)).toFixed(3));
+    const tk = f.querySelector('.ftrack'); if (tk) this.sv(tk, '--fx', this.fx.toFixed(4));
+    const fv = (Math.sin(this.fx * Math.PI)).toFixed(3); f.querySelectorAll('.fph, .fsig').forEach((ph) => this.sv(ph, '--fv', fv));
   }
   fStep() {
     const fv = document.getElementById('flgv'); if (fv && !document.hidden && (() => { const r = fv.getBoundingClientRect(); return r.bottom > 0 && r.top < (window.innerHeight || 800); })()) { const n = 1248300 + Math.floor((performance.now() / 1000) * 37 + Math.sin(performance.now() / 700) * 3); const t = n.toLocaleString('pt-BR'); if (fv.textContent !== t) fv.textContent = t; }
@@ -788,7 +787,7 @@ function render(node,sc,parent){
  if(tag==='sc-if'){if(look(node.getAttribute('value').replace(/[{}]/g,''),sc))node.childNodes.forEach(c=>render(c,sc,parent));return}
  const el=node.namespaceURI==='http://www.w3.org/1999/xhtml'?document.createElement(node.localName):document.createElementNS(node.namespaceURI,node.localName);
  for(const a of node.attributes){const m=a.value.match(/^\{\{\s*([^}]+?)\s*\}\}$/);const ln=a.name.toLowerCase();
-  if(EV[ln]&&m){const fn=look(m[1],sc);if(typeof fn==='function')el.addEventListener(EV[ln],fn);continue}
+  if(EV[ln]&&m){const fn=look(m[1],sc);if(typeof fn==='function'){const ty=EV[ln];el.__h=el.__h||{};el.__h[ty]=fn;el.addEventListener(ty,function(e){const h=this.__h&&this.__h[ty];if(h)return h(e)})}continue}
   if(ln.startsWith('hint-'))continue;
   if(a.name==='value'&&m){el.value=look(m[1],sc)??'';continue}
   el.setAttribute(a.name,interp(a.value,sc))}
@@ -802,6 +801,7 @@ function draw(){const f=document.createElement('div');const v=inst.renderVals();
  if(!window.__mounted){root.replaceChildren(...f.childNodes);return}
  const tmp=document.createElement('div');tmp.id='root';tmp.append(...f.childNodes);
  morphdom(root,tmp,{onBeforeElUpdated(from,to){
+   from.__h=to.__h;
    if(from.hasAttribute&&from.hasAttribute('data-keep'))return false;
    if(from.classList.contains('in'))to.classList.add('in');
    for(const c of ['on'])if(from.classList.contains(c)&&from.classList.contains('w'))to.classList.add(c);
