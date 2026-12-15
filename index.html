@@ -28,6 +28,7 @@ body{margin:0;background:#0B0811}*{box-sizing:border-box;min-width:0}html{scroll
 .ltr{display:inline-block;opacity:0;transform:translateY(80%) rotate(6deg);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--d,0) * 55ms)}.in .ltr{opacity:1;transform:none}
 .clip{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1)}.clip.in{clip-path:inset(0 0 0 0)}.par{transform:translateY(calc(var(--py,0) * -80px))}
 .knob{transition:left 1.4s cubic-bezier(.2,.7,.1,1) .3s}.sv:hover .knob{box-shadow:0 0 14px #AC6AF0}
+.rtrack{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1.2s cubic-bezier(.2,.7,.1,1)}.rtrack.on{opacity:1;transform:none}.rtrack.drag{cursor:grabbing}.rrow{display:flex;gap:18px;width:max-content;will-change:transform}.rcard{position:relative;flex:none;width:clamp(200px,17vw,290px);aspect-ratio:9/16;padding:0;border:0;overflow:hidden;background:linear-gradient(170deg,#1d1924,#050407);cursor:pointer;transition:box-shadow .4s,transform .4s}.rcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}.rcard:hover{box-shadow:0 30px 70px -20px rgba(101,59,145,.7);transform:translateY(-6px)}.rpl{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(11,8,17,.35);display:flex;align-items:center;justify-content:center;opacity:.9;transition:background .3s,transform .3s}.rpl svg{width:16px;height:16px;fill:#fff;margin-left:2px}.rcard:hover .rpl{background:#fff;transform:scale(1.08)}.rcard:hover .rpl svg{fill:#0B0811}.rfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px}.rbts{display:flex;flex-wrap:wrap;gap:14px}.rbts .bt{min-width:240px}.rbox{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(11,8,17,.92);padding:20px}.rbox.on{display:flex}.rbv{position:relative;height:min(86vh,calc((100vw - 40px) * 16 / 9));aspect-ratio:9/16;background:#000}.rbv video{width:100%;height:100%;display:block;background:#000}.rbx{position:absolute;top:-44px;right:0;padding:8px 0;border:0;background:none;color:#fff;font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}@media (max-width:760px){.rcard{width:58vw}.rbts{width:100%}.rbts .bt{flex:1 1 100%;min-width:0}.rbv{height:min(80vh,calc((100vw - 40px) * 16 / 9))}.rbx{top:-40px}}@media (prefers-reduced-motion:reduce){.rtrack{opacity:1;transform:none}}
 .reel{position:relative;aspect-ratio:9/16;overflow:hidden;background:linear-gradient(170deg,#1d1924,#050407);color:#fff;transform:perspective(900px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .25s ease-out,box-shadow .4s;cursor:pointer}.reel:hover{box-shadow:0 30px 70px -20px rgba(101,59,145,.7)}.reel::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--gx,50%) var(--gy,50%),rgba(228,226,234,.28),transparent 45%);pointer-events:none}
 .play{width:62px;height:62px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;animation:pulse2 2.4s ease-in-out infinite}@keyframes pulse2{50%{transform:scale(1.12);box-shadow:0 0 0 10px rgba(101,59,145,.15)}}
 .bigx{transform:translateX(calc(var(--py,0) * 260px));white-space:nowrap}
@@ -278,15 +279,13 @@ html.entdone #ent{display:none!important}
 
 <section id="resultados" style="background: #ececec; color: #000; padding: 130px 0; overflow: hidden">
 <h2 class="bigx" data-par style="margin: 0 0 60px; padding-left: max(5vw,18px); font: 300 clamp(64px, 11vw, 170px)/1 Urbanist, sans-serif; letter-spacing: -.03em; color: #c4c4c4">RESULTADOS RESULTADOS</h2>
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 max(5vw,18px)">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; align-items: start">
-<sc-for list="{{ reels }}" as="r" hint-placeholder-count="3"><div style="opacity: {{ r.o }}; transform: translateY({{ r.y }}px); transition: opacity .9s {{ r.dl }}s cubic-bezier(.2,.7,.1,1), transform 1.1s {{ r.dl }}s cubic-bezier(.2,.7,.1,1)"><div class="reel" onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}"><div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 16px"><span style="font-size: 10px; letter-spacing: .12em; color: rgba(255,255,255,.55)">{{ r.t }}</span><div style="display: flex; justify-content: center"><span class="play"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"></path></svg></span></div><span style="font-size: 12px; color: rgba(255,255,255,.7)">Reels de cliente com as views no print</span></div></div></div></sc-for>
-<div data-in style="--d: 3; display: flex; flex-direction: column; gap: 14px">
-<a class="bt" href="aplicacao.html" style="background: #000; color: #fff; min-height: 64px">Solicitar proposta</a>
-<a class="bt" href="https://wa.me/5582999610019" style="background: #d8d8d8; color: #000; min-height: 64px">Chamar no WhatsApp</a>
+<div id="rtrack" class="rtrack" data-keep="1"><div id="rrow" class="rrow"><button class="rcard" type="button" data-v="r01" aria-label="Assistir vídeo 1 com som"><video muted playsinline loop preload="none" poster="assets/reels/r01.jpg"></video><span class="rpl"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span></button><button class="rcard" type="button" data-v="r02" aria-label="Assistir vídeo 2 com som"><video muted playsinline loop preload="none" poster="assets/reels/r02.jpg"></video><span class="rpl"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span></button><button class="rcard" type="button" data-v="r03" aria-label="Assistir vídeo 3 com som"><video muted playsinline loop preload="none" poster="assets/reels/r03.jpg"></video><span class="rpl"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span></button><button class="rcard" type="button" data-v="r04" aria-label="Assistir vídeo 4 com som"><video muted playsinline loop preload="none" poster="assets/reels/r04.jpg"></video><span class="rpl"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span></button><button class="rcard" type="button" data-v="r05" aria-label="Assistir vídeo 5 com som"><video muted playsinline loop preload="none" poster="assets/reels/r05.jpg"></video><span class="rpl"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span></button><button class="rcard" type="button" data-v="r06" aria-label="Assistir vídeo 6 com som"><video muted playsinline loop preload="none" poster="assets/reels/r06.jpg"></video><span class="rpl"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span></button><button class="rcard" type="button" data-v="r07" aria-label="Assistir vídeo 7 com som"><video muted playsinline loop preload="none" poster="assets/reels/r07.jpg"></video><span class="rpl"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span></button><button class="rcard" type="button" data-v="r08" aria-label="Assistir vídeo 8 com som"><video muted playsinline loop preload="none" poster="assets/reels/r08.jpg"></video><span class="rpl"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span></button></div></div>
+<div class="rfoot" style="max-width: 1240px; margin: 44px auto 0; padding: 0 max(5vw,18px)">
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #555">Toque em um vídeo para assistir com som.</p>
+<div class="rbts"><a class="bt" href="aplicacao.html" style="background: #000; color: #fff; min-height: 64px">Solicitar proposta</a>
+<a class="bt" href="https://wa.me/5582999610019" style="background: #d8d8d8; color: #000; min-height: 64px">Chamar no WhatsApp</a></div>
 </div>
-</div>
-</div>
+<div id="rbox" class="rbox" data-keep="1" role="dialog" aria-modal="true" aria-label="Vídeo"><div class="rbv"><video controls playsinline preload="none"></video><button type="button" class="rbx" aria-label="Fechar vídeo">Fechar</button></div></div>
 </section>
 
 <section id="founders" style="position: relative; background: #fff; color: #000; overflow: hidden">
@@ -555,6 +554,7 @@ class Component extends DCLogic {
     document.addEventListener('mouseout', this.onOut);
     try { if (window.matchMedia('(pointer: coarse)').matches) this.t = setTimeout(() => this.showExit(), 45000); } catch (err) {}
     this.setupIO();
+    this.resInit();
     this.fi = 0; this.fx = 0; this.ft0 = performance.now();
     this.fTick = setInterval(() => this.fStep(), 60);
     this.sc = () => { cancelAnimationFrame(this.r2); this.r2 = requestAnimationFrame(() => { this.upd(); this.numsCheck(); }); };
@@ -625,6 +625,64 @@ class Component extends DCLogic {
       items.forEach((k) => { k.textContent = fmt(+k.getAttribute('data-cnt') * e, k); });
       if (p >= 1) { clearInterval(el._ct); if (!this.scroller() || (window.innerHeight || 0) > 1800) el._rt = setTimeout(() => this.countUp(el), 7000); }
     }, 40);
+  }
+  resInit() {
+    const tr = document.getElementById('rtrack'), row = document.getElementById('rrow'), box = document.getElementById('rbox');
+    if (!tr || !row || tr._init) return; tr._init = 1;
+    const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const base = Array.from(row.children);
+    const fill = () => { let k = 0; while (row.scrollWidth < tr.clientWidth * 2 + 600 && k < 4) { base.forEach((c) => row.appendChild(c.cloneNode(true))); k++; } };
+    fill();
+    let x = 0, last = 0, vis = false, hover = false, drag = null, open = false, vel = 0;
+    const gap = () => parseFloat(getComputedStyle(row).columnGap) || 18;
+    const wrap = () => {
+      let f = row.firstElementChild, w = f.offsetWidth + gap();
+      while (x < -w) { row.appendChild(f); x += w; f = row.firstElementChild; w = f.offsetWidth + gap(); }
+      while (x > 0) { const l = row.lastElementChild; row.insertBefore(l, row.firstElementChild); x -= l.offsetWidth + gap(); }
+    };
+    const speed = () => (window.innerWidth < 760 ? 34 : 46);
+    const tick = (t) => {
+      this.rRaf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+      if (!vis || open) return;
+      if (!drag) { const target = (hover || rm) ? 0 : speed(); vel += (target - vel) * Math.min(1, dt * 3); x -= vel * dt; }
+      wrap();
+      row.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+    };
+    this.rRaf = requestAnimationFrame(tick);
+    const vio = new IntersectionObserver((es) => es.forEach((en) => {
+      const v = en.target;
+      if (en.isIntersecting && !open) { if (!v.src) v.src = 'assets/reels/' + v.parentNode.dataset.v + '-p.mp4'; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      else v.pause();
+    }), { rootMargin: '0px 40px' });
+    row.querySelectorAll('video').forEach((v) => vio.observe(v));
+    this.rIO = new IntersectionObserver((es) => es.forEach((en) => { vis = en.isIntersecting; if (vis) tr.classList.add('on'); }), { threshold: 0.05 });
+    this.rIO.observe(tr); this.rVIO = vio;
+    tr.addEventListener('mouseenter', () => { hover = true; });
+    tr.addEventListener('mouseleave', () => { hover = false; });
+    let moved = 0;
+    tr.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x0: e.clientX, y0: e.clientY, x: x, id: e.pointerId, h: null }; moved = 0; });
+    tr.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (drag.h === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) { drag.h = Math.abs(dx) > Math.abs(dy); if (drag.h) { tr.setPointerCapture(e.pointerId); tr.classList.add('drag'); } else { drag = null; return; } }
+      if (drag.h) { moved = Math.abs(dx); const nx = drag.x + dx; vel = 0; x = nx; wrap(); drag.x = x - dx; }
+    });
+    const end = () => { if (drag) tr.classList.remove('drag'); drag = null; };
+    tr.addEventListener('pointerup', end); tr.addEventListener('pointercancel', end);
+    const bv = box.querySelector('video');
+    const close = () => { if (!open) return; open = false; box.classList.remove('on'); bv.pause(); bv.removeAttribute('src'); bv.load(); document.documentElement.style.overflow = ''; if (this.rLast) this.rLast.focus(); row.querySelectorAll('video').forEach((v) => { const r = v.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth && v.src) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }); };
+    row.addEventListener('click', (e) => {
+      const c = e.target.closest('.rcard'); if (!c || moved > 8) return;
+      open = true; this.rLast = c;
+      row.querySelectorAll('video').forEach((v) => v.pause());
+      bv.src = 'assets/reels/' + c.dataset.v + '.mp4'; box.classList.add('on'); document.documentElement.style.overflow = 'hidden';
+      const p = bv.play(); if (p && p.catch) p.catch(() => {});
+      box.querySelector('.rbx').focus();
+    });
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('rbx')) close(); });
+    this.rKey = (e) => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', this.rKey);
   }
   setupIO() {
     const d = document;
@@ -697,7 +755,7 @@ class Component extends DCLogic {
     const tick = (now) => { const x = Math.min(1, (now - t0) / D); this.setState({ kt: x }); if (x < 1) this.raf = requestAnimationFrame(tick); };
     this.raf = requestAnimationFrame(tick);
   }
-  componentWillUnmount() { cancelAnimationFrame(this.nfRaf); window.removeEventListener('resize', this.nfR); document.removeEventListener('mouseout', this.onOut); window.removeEventListener('scroll', this.sc, true); window.removeEventListener('resize', this.sc); clearTimeout(this.t); clearTimeout(this.t2); clearTimeout(this.t3); cancelAnimationFrame(this.raf); cancelAnimationFrame(this.r2); cancelAnimationFrame(this.nraf); cancelAnimationFrame(this.fraf); clearInterval(this.fTick); clearInterval(this.vT); clearInterval(this.aT); window.removeEventListener('mousemove', this.vmv); clearInterval(this.nTick); clearInterval(this.nPoll); clearTimeout(this.t4); if (this.io) this.io.disconnect(); }
+  componentWillUnmount() { cancelAnimationFrame(this.rRaf); if (this.rIO) this.rIO.disconnect(); if (this.rVIO) this.rVIO.disconnect(); document.removeEventListener('keydown', this.rKey); cancelAnimationFrame(this.nfRaf); window.removeEventListener('resize', this.nfR); document.removeEventListener('mouseout', this.onOut); window.removeEventListener('scroll', this.sc, true); window.removeEventListener('resize', this.sc); clearTimeout(this.t); clearTimeout(this.t2); clearTimeout(this.t3); cancelAnimationFrame(this.raf); cancelAnimationFrame(this.r2); cancelAnimationFrame(this.nraf); cancelAnimationFrame(this.fraf); clearInterval(this.fTick); clearInterval(this.vT); clearInterval(this.aT); window.removeEventListener('mousemove', this.vmv); clearInterval(this.nTick); clearInterval(this.nPoll); clearTimeout(this.t4); if (this.io) this.io.disconnect(); }
   showExit() { if (!this.state.seen && !this.state.man) this.setState({ exit: true, seen: true }); }
   renderVals() {
     const PL = [
