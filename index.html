@@ -468,7 +468,7 @@ class Component extends DCLogic {
   }
   runEntrada() {
     const ov = document.getElementById('ent'); if (!ov) return;
-    let seen = false; try { seen = sessionStorage.getItem('vEnt') === '1'; } catch (e) {}
+    const seen = !!(location.hash && location.hash.length > 1);
     const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (seen || rm) { ov.remove(); document.documentElement.classList.add('entdone'); return; }
     if ((window.innerHeight || 0) > 1800) document.documentElement.classList.add('dctall');
